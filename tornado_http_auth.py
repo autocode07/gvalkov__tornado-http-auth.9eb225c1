@@ -154,19 +154,8 @@ class DigestAuthMixin(object):
         return True
 
     def calculate_expected_response(self, challenge, params):
-        algo = params.get('algorithm', 'md5').lower()
-        qop  = params.get('qop', 'auth')
-        user = params['username']
-        realm = params['realm']
-        nonce = params['nonce']
-        nc = params['nc']
-        cnonce = params['cnonce']
-
-        ha1 = self.HA1(algo, user, realm, challenge, nonce, cnonce)
-        ha2 = self.HA2(algo, self.request.method, self.request.uri, qop, self.request.body)
-
-        data = (ha1, nonce, nc, cnonce, qop, ha2)
-        return hexdigest_str(':'.join(data).encode('ascii'))
+        """TODO: Implement this function"""
+        pass
 
     def HA1(self, algorithm, username, realm, password, nonce, cnonce, ):
         data = ':'.join((username, realm, password))
