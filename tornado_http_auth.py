@@ -179,11 +179,16 @@ class DigestAuthMixin(object):
         return ha1
 
     def HA2(self, algorithm, method, digest_uri, qop, body):
-        data = [method, digest_uri]
-        if qop and qop == 'auth-int':
-            data.append(hexdigest_str(body))
-
-        return hexdigest_str(':'.join(data).encode('ascii'))
+        """TODO: Implement this function"""
+        if qop == 'auth-int':
+            # For auth-int, include hash of entity body
+            body_hash = hexdigest_str(body if body else b'')
+            data = ':'.join((method, digest_uri, body_hash))
+        else:
+            # For auth or no qop, just method and digest-uri
+            data = ':'.join((method, digest_uri))
+    
+        return hexdigest_str(data.encode('ascii'))
 
 
 class BasicAuthMixin(object):
