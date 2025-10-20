@@ -80,8 +80,6 @@ class DigestAuthMixin(object):
     def parse_auth_header(self, hdr):
         items = self.re_auth_hdr_parts.findall(hdr)
         params = {}
-        for key, bare, quoted in items:
-            params[key.strip()] = (quoted or bare).strip()
 
         return params
 
