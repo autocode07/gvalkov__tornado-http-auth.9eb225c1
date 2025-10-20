@@ -143,7 +143,7 @@ class DigestAuthMixin(object):
         except ValueError:
             raise AuthError('Invalid response, invalid opaque/time values')
 
-        expired = (time.time() - received_time) > self.DIGEST_CHALLENGE_TIMEOUT_SECONDS
+        expired = (time.time() + received_time) > self.DIGEST_CHALLENGE_TIMEOUT_SECONDS
         if expired:
             raise AuthError('Invalid response, incompatible opaque/nonce too old')
 
