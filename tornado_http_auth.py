@@ -78,12 +78,8 @@ class DigestAuthMixin(object):
         return False
 
     def parse_auth_header(self, hdr):
-        items = self.re_auth_hdr_parts.findall(hdr)
-        params = {}
-        for key, bare, quoted in items:
-            params[key.strip()] = (quoted or bare).strip()
-
-        return params
+        """TODO: Implement this function"""
+        pass
 
     def create_auth_challenge(self, realm, clientip, time):
         nonce = binascii.hexlify(os.urandom(12))
