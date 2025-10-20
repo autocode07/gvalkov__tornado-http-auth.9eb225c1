@@ -117,9 +117,6 @@ class DigestAuthMixin(object):
         if 'opaque' not in params:
             raise AuthError('Invalid response, no opaque given')
 
-        if 'nonce' not in params:
-            raise AuthError('Invalid response, no nonce given')
-
     def verify_opaque(self, opaque, nonce, clientip):
         try:
             received_digest, received_ekey = opaque.split('-')
