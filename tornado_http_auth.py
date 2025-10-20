@@ -100,12 +100,24 @@ class DigestAuthMixin(object):
         return False
 
     def create_opaque(self, nonce, clientip, now):
-        key = (nonce, clientip.encode('ascii'), int_to_bytes(now))
-        key = b','.join(key)
-
-        ekey = base64.b64encode(key).replace(b'\n', b'')
-        digest = hexdigest_bytes(key + self.DIGEST_PRIVATE_KEY)
-        return b'-'.join((digest, ekey))
+        """TODO: Implement this function"""
+        # Convert nonce from bytes to string if needed
+        if isinstance(nonce, bytes):
+            nonce_str = nonce.decode('ascii')
+        else:
+            nonce_str = nonce
+    
+        # Create the key string with nonce, clientip, and timestamp
+        key = '%s,%s,%d' % (nonce_str, clientip, int(now))
+    
+        # Calculate digest using the key + private key
+        digest = hexdigest_str(key.encode('ascii') + self.DIGEST_PRIVATE_KEY)
+    
+        # Base64 encode the key
+        encoded_key = base64.b64encode(key.encode('ascii'))
+    
+        # Return the opaque value in format: digest-base64_encoded_key
+        return ('%s-%s' % (digest, encoded_key.decode('ascii'))).encode('ascii')
 
     def get_time(self):
         return time.time()
