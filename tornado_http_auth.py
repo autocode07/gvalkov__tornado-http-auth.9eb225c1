@@ -121,37 +121,8 @@ class DigestAuthMixin(object):
             raise AuthError('Invalid response, no nonce given')
 
     def verify_opaque(self, opaque, nonce, clientip):
-        try:
-            received_digest, received_ekey = opaque.split('-')
-        except ValueError:
-            raise AuthError('Invalid response, invalid opaque value')
-
-        try:
-            received_key = base64.b64decode(received_ekey).decode('ascii')
-            received_nonce, received_clientip, received_time = received_key.split(',')
-        except ValueError:
-            raise AuthError('Invalid response, invalid opaque value')
-
-        if received_nonce != nonce:
-            raise AuthError('Invalid response, incompatible opaque/nonce values')
-
-        if received_clientip != clientip:
-            raise AuthError('Invalid response, incompatible opaque/client values')
-
-        try:
-            received_time = int(received_time)
-        except ValueError:
-            raise AuthError('Invalid response, invalid opaque/time values')
-
-        expired = (time.time() - received_time) > self.DIGEST_CHALLENGE_TIMEOUT_SECONDS
-        if expired:
-            raise AuthError('Invalid response, incompatible opaque/nonce too old')
-
-        digest = hexdigest_str(received_key.encode('ascii') + self.DIGEST_PRIVATE_KEY)
-        if received_digest != digest:
-            raise AuthError('Invalid response, invalid opaque value')
-
-        return True
+        """TODO: Implement this function"""
+        pass
 
     def calculate_expected_response(self, challenge, params):
         algo = params.get('algorithm', 'md5').lower()
