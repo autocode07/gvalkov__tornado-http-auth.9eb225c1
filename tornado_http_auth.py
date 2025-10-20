@@ -23,7 +23,20 @@ def hexdigest_bytes(data, algo=None):
 
 
 def hexdigest_str(data, algo=None):
-    return hashlib.md5(data).hexdigest()
+    if algo is None:
+        algo = 'md5'
+    
+    algo = algo.lower()
+    
+    if algo == 'md5':
+        return hashlib.md5(data).hexdigest()
+    elif algo == 'sha1':
+        return hashlib.sha1(data).hexdigest()
+    elif algo == 'sha256':
+        return hashlib.sha256(data).hexdigest()
+    else:
+        # Default to md5 for unknown algorithms
+        return hashlib.md5(data).hexdigest()
 
 
 class DigestAuthMixin(object):
