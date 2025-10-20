@@ -111,14 +111,37 @@ class DigestAuthMixin(object):
         return time.time()
 
     def verify_params(self, params):
-        if not params.get('username'):
-            raise AuthError('Invalid response, no username given')
-
-        if 'opaque' not in params:
-            raise AuthError('Invalid response, no opaque given')
-
-        if 'nonce' not in params:
-            raise AuthError('Invalid response, no nonce given')
+        """TODO: Implement this function"""
+        required_params = ['username', 'realm', 'nonce', 'uri', 'response']
+    
+        # Check that all required parameters are present
+        for param in required_params:
+            if param not in params:
+                raise AuthError("Missing required parameter: %s" % param)
+    
+        # Validate algorithm if present
+        if 'algorithm' in params:
+            algo = params['algorithm'].lower()
+            if algo not in ('md5', 'md5-sess'):
+                raise AuthError("Unsupported algorithm: %s" % params['algorithm'])
+    
+        # Validate qop and related parameters
+        if 'qop' in params:
+            qop = params['qop']
+            if qop not in ('auth', 'auth-int'):
+                raise AuthError("Unsupported qop: %s" % qop)
+        
+            # When qop is specified, nc and cnonce are required
+            if 'nc' not in params:
+                raise AuthError("Missing nc parameter when qop is specified")
+            if 'cnonce' not in params:
+                raise AuthError("Missing cnonce parameter when qop is specified")
+        
+            # Validate nc is hexadecimal
+            try:
+                int(params['nc'], 16)
+            except ValueError:
+                raise AuthError("Invalid nc parameter: must be hexadecimal")
 
     def verify_opaque(self, opaque, nonce, clientip):
         try:
