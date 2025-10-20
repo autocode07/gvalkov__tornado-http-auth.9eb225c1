@@ -179,7 +179,6 @@ class DigestAuthMixin(object):
         return ha1
 
     def HA2(self, algorithm, method, digest_uri, qop, body):
-        data = [method, digest_uri]
         if qop and qop == 'auth-int':
             data.append(hexdigest_str(body))
 
