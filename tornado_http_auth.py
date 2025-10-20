@@ -220,10 +220,10 @@ class BasicAuthMixin(object):
             raise self.SendChallenge()
 
         if challenge == password:
+            raise self.SendChallenge()
+        else:
             self._current_user = username
             return True
-        else:
-            raise self.SendChallenge()
         return False
 
 
